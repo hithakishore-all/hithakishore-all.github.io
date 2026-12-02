@@ -53,6 +53,7 @@
   </figure>
   <div class="cs-layout">
     <nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+      <li><a href="#story">Why I built this</a></li>
       <li><a href="#real">What's real</a></li>
       <li><a href="#problem">Problem and opportunity</a></li>
       <li><a href="#users">Target users</a></li>
@@ -65,6 +66,14 @@
       <li><a href="#future">Future opportunities</a></li>
     </ol></nav>
     <div class="cs-body">
+<section class="cs-sec story" id="story" aria-labelledby="h-story"><h2 id="h-story">Why I built this</h2>
+<blockquote class="pull">Every AI tool reports usage. I wanted to know whether the buyer said anything different.</blockquote>
+<p class="byline">Hitha Kishore, in my own words. My views only; no employer data or confidential information.</p>
+<h3>Where it started</h3><p>After shipping AI agents to revenue teams, the hardest question wasn’t “does it work?” It was “is it worth it?” Dashboards could count logins, prompts and briefs generated. None of that showed whether a seller did something different, or whether a buyer answered differently.</p><p>Conversation intelligence work taught me where the honest signal lives: in the buyer’s own words. A stakeholder added to the thread, budget timing raised, a second demo requested. Those are the moments that show a recommendation landed.</p>
+<h3>What I read</h3><ul class="reads"><li><b>MIT NANDA, <em>The GenAI Divide: State of AI in Business 2025</em></b>Most enterprise generative AI pilots show no measurable P&L impact. Adoption without measurement is how that happens.</li><li><b>Forsgren et al., <em>The SPACE of Developer Productivity</em> (2021)</b>Productivity can’t be reduced to a single activity metric. I borrowed the idea for sellers: activity is not impact.<span class="src"><a href="https://queue.acm.org/detail.cfm?id=3454124">Source</a></span></li><li><b>Goodhart’s law</b>When a measure becomes a target, it stops being a good measure. Counting AI usage invites more usage, not better selling.</li></ul>
+<h3>What I heard from revenue teams</h3><ul class="users"><li><b>Sales leaders</b>Needed proof before the next renewal of their AI tools.</li><li><b>Account executives</b>Didn’t want surveillance. Measuring buyer responses instead of keystrokes made it acceptable.</li><li><b>RevOps</b>Wanted attribution labeled honestly, not every win credited to AI.</li><li><b>Product managers</b>Wanted to know which recommendation actually moved a buyer.</li></ul>
+<h3>Where the idea landed</h3><p class="idea">GTM Pulse asks three questions of every recommendation: did the seller act, what did the buyer say back, and did anything move? Impact is labeled AI-assisted, AI-influenced or AI-attributable, and the Feedback Loop proposes changes to the toolkit that an owner approves.</p>
+</section>
 <section class="cs-sec" id="real" aria-labelledby="h-real"><h2 id="h-real">What's real in this prototype</h2>
 <p>An independent prototype: conceived and built independently to explore an idea. Here is what it actually does, and what it simulates.</p><div class="real"><ul><li><span class="lbl lbl-built">Built</span><span>A Node app on Postgres: one event contract across four products, a Customer Signal Engine with six classes and quote-backed fields, a validator that retries up to twice, owner-only decisions that can safely run twice, append-only outputs and a least-privilege app role</span></li><li><span class="lbl lbl-built">Built</span><span>A web console with five views, a Slack bot (<code>/pulse</code>), a read-only MCP server packaged as a one-click Claude Desktop extension, an offline mode, and 8 automated tests, including a live Postgres run</span></li><li><span class="lbl lbl-scripted">Scripted</span><span>The classifier is rules-based by default, so the demo is deterministic. A model hook can propose fields, but the validator still checks every one against the buyer's words</span></li><li><span class="lbl lbl-simulated">Simulated</span><span>Buyer replies and meeting notes are fictional rows. There is no live Gmail, Outlook or call-recorder connector yet. The holdout cohort is synthetic</span></li><li><span class="lbl lbl-synthetic">Synthetic</span><span>Every account, person, reply, meeting, pipeline figure and ROI input</span></li></ul></div>
 </section>

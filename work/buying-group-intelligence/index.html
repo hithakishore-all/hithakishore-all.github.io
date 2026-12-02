@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buying Group Intelligence: case study · Hitha Kishore</title>
+<meta name="description" content="Buying Group Intelligence: Who to contact, and which seats are still empty. Problem, users, workflow, architecture, trade-offs and evaluation for a working AI prototype.">
+<link rel="canonical" href="https://hithakishore-all.github.io/work/buying-group-intelligence/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buying Group Intelligence: case study · Hitha Kishore">
+<meta property="og:description" content="Buying Group Intelligence: Who to contact, and which seats are still empty. Problem, users, workflow, architecture, trade-offs and evaluation for a working AI prototype.">
+<meta property="og:image" content="https://hithakishore-all.github.io/img/buying-group-intelligence-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B1F24'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23F4EFE6' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="p-bgi">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../"><b>Hitha Kishore</b><span>AI product portfolio</span></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#reading" class="hide-sm">How to read the work</a>
+      <a href="https://github.com/hithakishore-all" class="hide-sm">GitHub</a>
+      <a href="https://www.linkedin.com/in/hithakishore/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="cs-band"><div class="wrap">
+  <header class="cs-head">
+    <p class="crumb"><a href="../../#sales">← Sales &amp; GTM Intelligence</a></p>
+    <p class="kicker">Buying-group coverage · part of GTM Orbit</p>
+    <h1>Buying Group Intelligence</h1>
+    <p class="tagline">Who to contact, and which seats are still empty.</p>
+    <p class="summary">Buying Group Intelligence (BGI) sits between Account Focus and GTM Orbit. Once a seller accepts an account, it answers three questions: <em>whether</em> the seller can execute, <em>what</em> is missing from the buying group, and <em>who</em> to reach first. CRM contacts, call speakers and public news come first. Outside contact providers fill only the seats that are still empty, every reason cites its evidence, and nobody is contacted until the seller adds them.</p>
+    <div class="actions"><a class="btn primary" href="https://hithakishore-all.github.io/buying-group-intelligence/">Live demo</a><a class="btn" href="https://hithakishore-all.github.io/buying-group-intelligence/#wt-h"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>Video</a><a class="btn" href="https://github.com/hithakishore-all/BuyingGroupIntelligence"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Code</a></div>
+  </header>
+  <dl class="glance">
+    <div><dt>For</dt><dd>Enterprise account executives; RevOps teams who own contact data</dd></div>
+    <div><dt>Problem</dt><dd>Deals are won by groups, but sellers work one or two contacts from stale data</dd></div>
+    <div><dt>The bet</dt><dd>Sell coverage, not contacts</dd></div>
+    <div><dt>Status</dt><dd>Independent prototype · 29 automated tests, live Postgres and offline</dd></div>
+  </dl>
+  </div></div>
+<div class="wrap">
+  <figure style="margin:0">
+    <div class="cs-media"><video controls muted loop playsinline preload="metadata" poster="../../img/buying-group-intelligence-walkthrough-poster.jpg" src="../../img/buying-group-intelligence-walkthrough.mp4" aria-label="Captioned walkthrough of Buying Group Intelligence"></video></div>
+    <figcaption class="cs-caption">Captioned walkthrough, recorded from the working app with synthetic data (no sound).</figcaption>
+  </figure>
+  <div class="cs-layout">
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+      <li><a href="#story">Why I built this</a></li>
+      <li><a href="#real">What's real</a></li>
+      <li><a href="#problem">Problem and opportunity</a></li>
+      <li><a href="#users">Target users</a></li>
+      <li><a href="#concept">Concept and thesis</a></li>
+      <li><a href="#journey">User journey</a></li>
+      <li><a href="#architecture">Architecture and integrations</a></li>
+      <li><a href="#decisions">Decisions and trade-offs</a></li>
+      <li><a href="#evaluation">Evaluation and metrics</a></li>
+      <li><a href="#value">Business value</a></li>
+      <li><a href="#future">Future opportunities</a></li>
+    </ol></nav>
+    <div class="cs-body">
+<section class="cs-sec story" id="story" aria-labelledby="h-story"><h2 id="h-story">Why I built this</h2>
+<blockquote class="pull">Everyone sells contacts. Nobody tells you which seats in the deal are still empty.</blockquote>
+<p class="byline">Hitha Kishore, in my own words. My views only; no employer data or confidential information.</p>
+<h3>Where it started</h3><p>Working on conversation intelligence and deal notes at DocuSign, I kept seeing the same shape. The purchase clearly needed finance, security, procurement and an executive sponsor, but the deal ran through one or two people. The data to fix it existed, spread across the CRM and several provider tools, and a lot of it was stale.</p><p>Earlier, in customer-facing work at TIBCO and Semarchy, I saw it from the other side of the table: the person who loves the demo is rarely the only one who decides.</p>
+<h3>What I read</h3><ul class="reads"><li><b>CEB (now Gartner), <em>The Challenger Customer</em> (2015)</b>Purchases are decided by groups, and the people who move a group to act aren’t always the most senior. Coverage beats a single champion.</li><li><b>Gong Labs, 1.8M deals closed in 2024</b>Won deals involve about twice as many buyer contacts as lost ones.<span class="src"><a href="https://www.gong.io/resources/labs/data-shows-top-reps-dont-just-sell-they-orchestrate-with-ai/">Source</a></span></li><li><b>Forrester, <em>State of Business Buying 2026</em></b>Buying groups roughly double, 14 people instead of 7, when the purchase includes generative AI. AI products make this problem bigger, not smaller.<span class="src"><a href="https://www.forrester.com/blogs/state-of-business-buying-2026">Source</a></span></li></ul>
+<h3>What I heard from revenue teams</h3><ul class="users"><li><b>Account executives</b>Knew who they had in a deal. What they couldn’t see was who they were missing.</li><li><b>SDRs and BDRs</b>Spent provider credits looking up people who were already in the CRM.</li><li><b>RevOps</b>Owned opt-outs, bounces and provider spend, and needed the CRM to win every conflict.</li><li><b>International sales teams</b>Worked under different consent rules by country, so the channel had to change, not just the contact.</li></ul>
+<h3>Where the idea landed</h3><p class="idea">So BGI sells coverage, not contacts: which seats this deal needs, which are empty and who to reach first. Providers are asked only for empty seats, a CRM opt-out always wins, and nobody is contacted until the seller adds them and approves the outreach in Orbit.</p>
+</section>
+<section class="cs-sec" id="real" aria-labelledby="h-real"><h2 id="h-real">What's real in this prototype</h2>
+<p>An independent prototype: conceived and built independently to explore an idea. Here is what it actually does, and what it simulates.</p><div class="real"><ul>
+<li><span class="lbl lbl-built">Built</span><span>One rules-based engine (roles, classification, scoring, sourcing) that runs offline from a snapshot or live against Postgres, with a test that checks both runs are identical</span></li>
+<li><span class="lbl lbl-built">Built</span><span>The seller gate, eligibility and dedupe, data quality checks, country channel rules, a validator that removes uncited reasons, the hand-off to GTM Orbit, a web cockpit and Slack layouts, and 29 automated tests</span></li>
+<li><span class="lbl lbl-scripted">Scripted</span><span>Wording is scripted. A hook lets a model add one sentence per person, but anything it writes must cite evidence or the validator removes it</span></li>
+<li><span class="lbl lbl-simulated">Simulated</span><span>The provider waterfall (ZoomInfo, Demandbase, Apollo, Lusha, Cognism) and the Clay orchestration. No provider or email verifier is called</span></li>
+<li><span class="lbl lbl-synthetic">Synthetic</span><span>The same fictional book of 25 accounts that Account Focus and GTM Orbit use. Every person, call and number is invented</span></li>
+<li><span class="lbl lbl-notbuilt">Not built</span><span>CRM write-back for added suggestions, and a live Slack workspace run</span></li>
+</ul></div>
+</section>
+<section class="cs-sec" id="problem" aria-labelledby="h-problem"><h2 id="h-problem"><span class="num">01</span>Problem and opportunity</h2>
+<p class="lead">Deals are won by groups of people, but sellers work one or two contacts, and their tools hand them lists, not coverage.</p><ul class="stats">
+<li><b>13 + 9</b>internal stakeholders and external participants influence a B2B purchase, on average<span class="src"><span class="lbl lbl-public">Public source</span> <a href="https://www.forrester.com/blogs/state-of-business-buying-2026">Forrester, State of Business Buying 2026</a></span></li>
+<li><b>14 vs 7</b>buying-group members when the purchase includes generative AI features<span class="src"><span class="lbl lbl-public">Public source</span> <a href="https://www.forrester.com/blogs/state-of-business-buying-2026">Forrester, State of Business Buying 2026</a></span></li>
+<li><b>2×</b>as many buyer contacts in won deals as in lost ones, across 1.8M deals<span class="src"><span class="lbl lbl-public">Public source</span> <a href="https://www.gong.io/resources/labs/data-shows-top-reps-dont-just-sell-they-orchestrate-with-ai/">Gong Labs, 2025</a></span></li>
+</ul><h3>The opportunity</h3><p>Everyone sells contacts. The gap is coverage: which seats a deal needs, which are empty, and whether the data behind each person can be trusted.</p>
+</section>
+<section class="cs-sec" id="users" aria-labelledby="h-users"><h2 id="h-users"><span class="num">02</span>Target users</h2>
+<ul class="users"><li><b>Enterprise account executive</b>Accepts an account from Account Focus, then needs to know who to reach and who is missing.</li><li><b>RevOps and data owners</b>Own opt-outs, bounces, provider spend and the rules for which source wins.</li><li><b>Sales managers</b>Want coverage by account and team before a deal is forecast.</li><li><b>International sales teams</b>Work under country consent rules that change the channel, not just the contact.</li></ul>
+</section>
+<section class="cs-sec" id="concept" aria-labelledby="h-concept"><h2 id="h-concept"><span class="num">03</span>Product concept and thesis</h2>
+<p class="lead">Account Priority tells you <em>where</em>. Contact readiness tells you <em>whether</em> you can execute. Buying-group gaps tell you <em>what</em> is missing.</p><ul>
+<li><b>Roles before people.</b> Seats come from the account's segment and motion: SMB 5, mid-market 6, enterprise 7, strategic 9.</li>
+<li><b>Permission before scoring.</b> Opted-out, bounced, departed and shared-inbox records are shown with the reason and never recommended.</li>
+<li><b>CRM first, providers for gaps.</b> Providers are asked only for empty required seats, stopping at the first verified match.</li>
+<li><b>Four, not forty.</b> Up to four people to act on now; the full template stays visible as coverage.</li>
+<li><b>The seller decides.</b> Nothing goes to a buyer from here. GTM Orbit drafts and the seller approves.</li>
+</ul>
+</section>
+<section class="cs-sec" id="journey" aria-labelledby="h-journey"><h2 id="h-journey"><span class="num">04</span>User journey and workflow</h2>
+<ol class="steps">
+<li>Open the cockpit on the five picks from Account Focus. Nothing opens until the seller accepts an account.</li>
+<li>Accept <b>Keystone Elevator Services</b>. Four engaged roles once looked like 88% ready; against seven enterprise seats, readiness is 50%, with three seats empty.</li>
+<li>Check the data quality panel: a duplicate merged, a shared inbox blocked, a stale record marked <em>Re-verify before sending</em>.</li>
+<li>Watch the provider waterfall fill only the empty seats, ZoomInfo first for enterprise. No match costs nothing.</li>
+<li>Add a suggestion, select who to work this week, and send them to GTM Orbit, which drafts outreach for the seller to approve.</li>
+<li>Try a UK account that routes to Lusha, and a mid-market deal where Apollo goes first. A contact who opted out in the CRM is never used, whatever a provider returns.</li>
+</ol><p class="note">Try it yourself in the <a href="https://hithakishore-all.github.io/buying-group-intelligence/">live demo</a>.</p>
+</section>
+<section class="cs-sec" id="architecture" aria-labelledby="h-architecture"><h2 id="h-architecture"><span class="num">05</span>Architecture and integrations</h2>
+<div class="flow" role="img" aria-label="Flow: Account Focus, seller accepts, Discover, Research and quality gates, Compose, Validate, provider waterfall for empty seats, cockpit and Slack, GTM Orbit"><span class="">Account Focus</span><i aria-hidden="true">→</i><span class="k">Seller accepts</span><i aria-hidden="true">→</i><span class="">Discover</span><span class="">Research</span><span class="">Compose</span><span class="k">Validate</span><i aria-hidden="true">→</i><span class="">Waterfall for empty seats</span><i aria-hidden="true">→</i><span class="">GTM Orbit</span></div>
+<p>One plain JavaScript engine builds every run. Offline, the run is a snapshot file; live, it reads Salesforce-shaped contacts, call speakers and public news from Postgres and writes the run back under a least-privilege app role. A Node web cockpit and Slack layouts read the same run.</p>
+<p class="note">Built with: Postgres · Salesforce · Slack bot · Node.js · provider data simulated. Full architecture notes are in the <a href="https://github.com/hithakishore-all/BuyingGroupIntelligence">repository</a>.</p>
+<details class="more"><summary>Stage-by-stage inputs, outputs and guardrails</summary><div><div class="tbl-wrap"><table><thead><tr><th>Stage</th><th>Reads</th><th>Produces</th><th>Guardrail</th></tr></thead><tbody>
+<tr><td><b>Discover</b></td><td>CRM contacts, call speakers, public news</td><td>Candidate records</td><td>Seller-side speakers ignored</td></tr>
+<tr><td><b>Research</b></td><td>Candidates</td><td>One person each, with role, evidence, eligibility, freshness and allowed channels</td><td>Duplicates merged; ineligible people suppressed before scoring; country rules applied</td></tr>
+<tr><td><b>Compose</b></td><td>Eligible people, segment template</td><td>Seats, gap cards, up to four recommendations</td><td>Rule-based numbers; a model may only add wording</td></tr>
+<tr><td><b>Validate</b></td><td>Claims</td><td>Kept claims</td><td>No known evidence ID means removed and logged</td></tr>
+<tr><td><b>Source gaps</b></td><td>Empty required seats</td><td>One suggestion per seat, with attempts and credits</td><td>First verified match stops; the CRM opt-out wins; suggestions never change readiness</td></tr>
+</tbody></table></div></div></details>
+</section>
+<section class="cs-sec" id="decisions" aria-labelledby="h-decisions"><h2 id="h-decisions"><span class="num">06</span>Important decisions and trade-offs</h2>
+<ul class="decisions">
+<li><b>Gate on seller acceptance</b>No buying group is built until the seller accepts the account from Account Focus.<span class="trade">One more click, but no work or provider spend on accounts nobody will touch.</span></li>
+<li><b>Providers only for empty seats</b>The waterfall runs per empty seat, in an order set by deal size and region.<span class="trade">Less contact volume, in exchange for lower credit spend and fewer stale records in the CRM.</span></li>
+<li><b>The CRM opt-out always wins</b>A provider record is ignored if the person opted out in the CRM.<span class="trade">Some reachable people are skipped, but consent is never overridden by a vendor.</span></li>
+<li><b>Deterministic numbers</b>Scores and readiness are rules; a model may only add wording.<span class="trade">Less nuance than a learned model, but RevOps can read and audit every rule.</span></li>
+</ul>
+</section>
+<section class="cs-sec" id="evaluation" aria-labelledby="h-evaluation"><h2 id="h-evaluation"><span class="num">07</span>Evaluation and success metrics</h2>
+<h3>North star <span class="lbl lbl-proposed">Proposed</span></h3><p class="lead">Required seats engaged per accepted account, and how fast empty seats get filled with people a seller actually works.</p>
+<h3>Verified today <span class="lbl lbl-measured">Measured</span></h3><ul><li>29 automated tests, including a whole-book guardrail (no suppressed person on any slate, identical output every run) and an end-to-end run that walks the whole chain through the API, live against Postgres when a test database is set</li></ul>
+<details class="more"><summary>Proposed pilot metrics</summary><div><ul>
+<li><span class="lbl lbl-proposed">Proposed</span> Readiness against the segment template, before and after a quarter</li>
+<li><span class="lbl lbl-proposed">Proposed</span> Provider credits per filled seat</li>
+<li><span class="lbl lbl-proposed">Proposed</span> Share of suppressed people ever recommended (a guardrail that should hold at 0%)</li>
+</ul></div></details>
+<p class="note" style="margin-top:12px">No real-world results are claimed.</p>
+</section>
+<section class="cs-sec" id="value" aria-labelledby="h-value"><h2 id="h-value"><span class="num">08</span>Business value</h2>
+<p><span class="lbl lbl-assumption">Hypothesis</span> This is the value expected if a pilot confirms the north star. None of it is a measured outcome.</p><ul>
+<li><b>Win rate.</b> Multi-threaded deals reach the people who decide, not just the person who likes the demo.</li>
+<li><b>Data spend.</b> Provider credits go only to empty seats that matter for an accepted account.</li>
+<li><b>Compliance.</b> Opt-outs and country consent rules are enforced before anyone is scored.</li>
+</ul>
+</section>
+<section class="cs-sec" id="future" aria-labelledby="h-future"><h2 id="h-future"><span class="num">09</span>Future opportunities</h2>
+<ul>
+<li>Real provider adapters behind the waterfall's contract, with email verification and CRM write-back</li>
+<li>A research agent for leadership pages, news and job posts that returns citations</li>
+<li>Job-change triggers: former champions as warm paths, departures as champion risk</li>
+<li>Expose the buying group through MCP, so a seller can ask Claude &ldquo;who am I missing at Keystone?&rdquo;</li>
+<li>Results from GTM Pulse feeding back to tune seat templates and weights, with owner approval</li>
+</ul>
+</section>
+    </div>
+  </div>
+  <nav class="pager" aria-label="More projects">
+    <a href="../../work/account-focus/"><small>← Previous</small><b>Account Focus</b></a>
+    <a class="next" href="../../work/saleslore/"><small>Next →</small><b>SalesLore</b></a>
+  </nav>
+</div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>Independently conceived and built: these are independent explorations, not commercial products. Demo data is synthetic unless a page marks a public source. Product names such as Salesforce, Snowflake, Slack, Gong and Stripe describe integrations only and imply no affiliation or endorsement.</span>
+    <span><a href="https://www.linkedin.com/in/hithakishore/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/hithakishore-all">GitHub</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.toc a')];
+  if (!('IntersectionObserver' in window) || !links.length) return;
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { links.forEach(a => a.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); }
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.cs-sec').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

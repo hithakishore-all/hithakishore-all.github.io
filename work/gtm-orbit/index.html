@@ -53,6 +53,7 @@
   </figure>
   <div class="cs-layout">
     <nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+      <li><a href="#story">Why I built this</a></li>
       <li><a href="#real">What's real</a></li>
       <li><a href="#problem">Problem and opportunity</a></li>
       <li><a href="#users">Target users</a></li>
@@ -65,6 +66,14 @@
       <li><a href="#future">Future opportunities</a></li>
     </ol></nav>
     <div class="cs-body">
+<section class="cs-sec story" id="story" aria-labelledby="h-story"><h2 id="h-story">Why I built this</h2>
+<blockquote class="pull">Sellers didn’t need more AI-written text. They needed a reason to trust the next sentence.</blockquote>
+<p class="byline">Hitha Kishore, in my own words. My views only; no employer data or confidential information.</p>
+<h3>Where it started</h3><p>As Lead Product Manager at DocuSign, I owned strategy and roadmap for go-to-market data and AI, working with engineering, data science, Sales, RevOps and Growth on conversation intelligence, deal notes and quota planning. I built a conversational agent on Snowflake Cortex and brought it into Slack through MCP, so sellers could ask questions where they already work.</p><p>Two things stayed with me. The context for a seller’s next move almost always existed, in the CRM, in call recordings, in product usage, but it lived in five places. And it took only one confident, wrong sentence from an AI for a seller to stop trusting the tool. Adoption wasn’t a model problem. It was a trust problem.</p>
+<h3>What I read</h3><ul class="reads"><li><b>Anthropic, <em>Building effective agents</em> (Dec 2024)</b>Simple, composable workflows beat open-ended autonomy, and one step can check another’s work. That became Orbit’s four bounded agents and the Validate gate.<span class="src"><a href="https://www.anthropic.com/engineering/building-effective-agents">Source</a></span></li><li><b>Gartner survey (May 2026)</b>69% of B2B buyers check AI-generated insights with a sales rep. If buyers lean on the rep to verify, the rep can’t pass along anything they can’t verify themselves.<span class="src"><a href="https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights">Source</a></span></li></ul>
+<h3>What I heard from revenue teams</h3><ul class="users"><li><b>Account executives</b>Wanted the why-now and the right contact in one place, and a draft they wouldn’t have to fact-check.</li><li><b>Sales managers</b>Wanted to see what the AI said before anything reached a customer.</li><li><b>RevOps</b>Owned the scoring model and didn’t want a second, hidden score inside an agent.</li><li><b>Security and data owners</b>Asked exactly what an agent could read, and under whose identity.</li></ul>
+<h3>Where the idea landed</h3><p class="idea">So Orbit started with rules, not a model: no sentence without evidence, unknown is never treated as low, and nothing moves without the account owner’s approval. Everything else in my GTM portfolio grew out of that one workflow.</p>
+</section>
 <section class="cs-sec" id="real" aria-labelledby="h-real"><h2 id="h-real">What's real in this prototype</h2>
 <p>An independent prototype: conceived and built independently to explore an idea. Here is what it actually does, and what it simulates.</p><div class="real"><ul><li><span class="lbl lbl-built">Built</span><span>The four-stage agent flow as a stored procedure inside Snowflake, with a state machine, evidence checks, up to two validator retries, owner-only approval and an audit trail of every step</span></li><li><span class="lbl lbl-built">Built</span><span>Two front ends on one engine: a web console and a Slack bot (<code>/orbit</code>), plus an end-to-end smoke test</span></li><li><span class="lbl lbl-scripted">Scripted</span><span>The agents' wording is pre-written by default, because Snowflake trial accounts block AI functions. One setting switches it to a Snowflake Cortex model</span></li><li><span class="lbl lbl-simulated">Simulated</span><span>Gong call transcripts and tracker hits</span></li><li><span class="lbl lbl-synthetic">Synthetic</span><span>Ten fictional accounts, people and calls. The browser demo replays a snapshot of real runs</span></li><li><span class="lbl lbl-notbuilt">Not built</span><span>Sending email. Approval records a decision and never sends anything</span></li></ul></div>
 </section>

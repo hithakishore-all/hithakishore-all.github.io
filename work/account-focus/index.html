@@ -53,6 +53,7 @@
   </figure>
   <div class="cs-layout">
     <nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+      <li><a href="#story">Why I built this</a></li>
       <li><a href="#real">What's real</a></li>
       <li><a href="#problem">Problem and opportunity</a></li>
       <li><a href="#users">Target users</a></li>
@@ -65,6 +66,14 @@
       <li><a href="#future">Future opportunities</a></li>
     </ol></nav>
     <div class="cs-body">
+<section class="cs-sec story" id="story" aria-labelledby="h-story"><h2 id="h-story">Why I built this</h2>
+<blockquote class="pull">A score tells a seller where to look. It doesn’t say why today, or whether they can reach anyone who decides.</blockquote>
+<p class="byline">Hitha Kishore, in my own words. My views only; no employer data or confidential information.</p>
+<h3>Where it started</h3><p>Quota planning and territory work at DocuSign showed me how much effort goes into ranking accounts, and how little of it reaches the seller as a reason. A top-ranked account with no explanation gets second-guessed. A top-ranked account where the seller can’t reach a decision maker isn’t a priority, it’s a wish.</p><p>Building agents taught me a second lesson: a score has to mean the same thing everywhere it shows up, in a dashboard, in Slack and in the warehouse, or people stop believing any of them.</p>
+<h3>What I read</h3><ul class="reads"><li><b>Gartner survey (May 2026)</b>AI saves sellers about 4.8 hours a week, yet 72% of sales organizations don’t put that time into high-value work. Saved time without direction turns into more busywork.<span class="src"><a href="https://www.gartner.com/en/newsroom/press-releases/2026-05-19-gartner-survey-finds-ai-saves-sellers-nearly-five-hours-per-week-yet-seventy-two-percent-of-sales-organizations-fail-to-reinvest-time-in-high-value-activities">Source</a></span></li><li><b>Forrester, <em>State of Business Buying 2026</em></b>13 internal and 9 external people influence a typical B2B purchase. Ranking accounts without checking who you can reach misses most of the deal.<span class="src"><a href="https://www.forrester.com/blogs/state-of-business-buying-2026">Source</a></span></li></ul>
+<h3>What I heard from revenue teams</h3><ul class="users"><li><b>Account executives</b>Wanted five accounts they could act on today, not a list of fifty.</li><li><b>Sales managers</b>Didn’t want the same account pushed every morning. Once a seller passes, it should rest for a while.</li><li><b>SDRs and BDRs</b>Needed the person to engage, not just the logo.</li><li><b>RevOps</b>Wanted one score that matched in the browser, in Slack and in the warehouse.</li></ul>
+<h3>Where the idea landed</h3><p class="idea">Account Focus became the daily decision layer: five picks each morning with why now, who to engage and the next move. Every sentence is cited, passes go on a cooldown, and the seller’s decisions flow back into Orbit.</p>
+</section>
 <section class="cs-sec" id="real" aria-labelledby="h-real"><h2 id="h-real">What's real in this prototype</h2>
 <p>An independent prototype: conceived and built independently to explore an idea. Here is what it actually does, and what it simulates.</p><div class="real"><ul><li><span class="lbl lbl-built">Built</span><span>One deterministic scoring engine that runs in the browser, in Node and inside a Snowflake stored procedure, with a test that checks all three produce the same brief</span></li><li><span class="lbl lbl-built">Built</span><span>Picks, cooldowns, a validator that removes uncited sentences, a hand-off record to GTM Orbit, a web console and an 8:00 Slack brief</span></li><li><span class="lbl lbl-scripted">Scripted</span><span>Offline, the call-reading stage is a scripted stand-in (who's speaking, plus negation). Its precision is 0.85 against planted labels, not 1.0. Wording is scripted, or comes from Cortex in live mode</span></li><li><span class="lbl lbl-simulated">Simulated</span><span>Gong call segments</span></li><li><span class="lbl lbl-synthetic">Synthetic</span><span>The evaluation numbers are computed by the app from synthetic data generated under stated assumptions. They show the method, not a real-world result</span></li><li><span class="lbl lbl-proposed">Proposed</span><span>All pilot targets in the PRD</span></li></ul></div>
 </section>
@@ -99,7 +108,7 @@
   </div>
   <nav class="pager" aria-label="More projects">
     <a href="../../work/gtm-orbit/"><small>← Previous</small><b>GTM Orbit</b></a>
-    <a class="next" href="../../work/saleslore/"><small>Next →</small><b>SalesLore</b></a>
+    <a class="next" href="../../work/buying-group-intelligence/"><small>Next →</small><b>Buying Group Intelligence</b></a>
   </nav>
 </div>
 </main>

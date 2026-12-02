@@ -53,6 +53,7 @@
   </figure>
   <div class="cs-layout">
     <nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+      <li><a href="#story">Why I built this</a></li>
       <li><a href="#real">What's real</a></li>
       <li><a href="#problem">Problem and opportunity</a></li>
       <li><a href="#users">Target users</a></li>
@@ -65,6 +66,14 @@
       <li><a href="#future">Future opportunities</a></li>
     </ol></nav>
     <div class="cs-body">
+<section class="cs-sec story" id="story" aria-labelledby="h-story"><h2 id="h-story">Why I built this</h2>
+<blockquote class="pull">When a great AE leaves, the CRM keeps the records. The judgment walks out the door.</blockquote>
+<p class="byline">Hitha Kishore, in my own words. My views only; no employer data or confidential information.</p>
+<h3>Where it started</h3><p>In GTM product work I watched territory changes and seller turnover reset accounts. The successor inherits CRM fields and deal notes that record <em>what</em> happened, but rarely <em>why</em>: who really decides, which topic to avoid, when this buyer goes quiet and what brings them back.</p><p>I’d seen the same thing as a people manager, leading a team of 30 at Infosys and 25 reports at Target. Handover documents get written, and they almost never get read.</p>
+<h3>What I read</h3><ul class="reads"><li><b>Michael Polanyi, <em>The Tacit Dimension</em> (1966)</b>“We can know more than we can tell.” A top seller’s edge is mostly the part they can’t write down.</li><li><b>Nonaka and Takeuchi, <em>The Knowledge-Creating Company</em> (1995)</b>Tacit knowledge spreads through dialogue and practice, not forms. That’s why SalesLore captures signals and patterns, then lets the successor ask questions.</li><li><b>Microsoft Research, GraphRAG (2024)</b>Graphs keep relationships that plain retrieval loses. That shaped the context graph at SalesLore’s core.<span class="src"><a href="https://arxiv.org/abs/2404.16130">Source</a></span></li></ul>
+<h3>What I heard from revenue teams</h3><ul class="users"><li><b>Sales managers</b>Felt ramp time as the cost that hit every quarter.</li><li><b>Successor AEs</b>Wanted the why behind an account, not another export.</li><li><b>Top AEs</b>Were open to sharing what they knew, if it stayed opt-in, credited and theirs to review.</li><li><b>HR and legal</b>Consent first, and nothing personal inferred.</li></ul>
+<h3>Where the idea landed</h3><p class="idea">SalesLore is institutional memory with consent: a context graph with evidence on every edge, turned into a cited brief a manager approves, and a Slack companion the next seller can question.</p>
+</section>
 <section class="cs-sec" id="real" aria-labelledby="h-real"><h2 id="h-real">What's real in this prototype</h2>
 <p>An independent prototype: conceived and built independently to explore an idea. Here is what it actually does, and what it simulates.</p><div class="real"><ul><li><span class="lbl lbl-built">Built</span><span>A Node app on Postgres with a context graph, a governed view, the Discover → Research → Compose → Validate agents, owner-only approval that can safely run twice, a stop rule and a privacy filter</span></li><li><span class="lbl lbl-built">Built</span><span>A Slack Companion and a web console, 16 automated tests, and a CI check that fails if the seed data drifts</span></li><li><span class="lbl lbl-scripted">Scripted</span><span>Wording is scripted by default. <code>MODEL=anthropic</code> lets a live model phrase the summary, but it never adds claims. The pattern steps are seeded, not learned</span></li><li><span class="lbl lbl-simulated">Simulated</span><span>Call and email signals are fictional rows. There are no real Gong or email connectors yet</span></li><li><span class="lbl lbl-synthetic">Synthetic</span><span>Kestrel Cloud and every account, person, quote and number</span></li></ul></div>
 </section>
@@ -98,7 +107,7 @@
     </div>
   </div>
   <nav class="pager" aria-label="More projects">
-    <a href="../../work/account-focus/"><small>← Previous</small><b>Account Focus</b></a>
+    <a href="../../work/buying-group-intelligence/"><small>← Previous</small><b>Buying Group Intelligence</b></a>
     <a class="next" href="../../work/gtm-pulse/"><small>Next →</small><b>GTM Pulse</b></a>
   </nav>
 </div>

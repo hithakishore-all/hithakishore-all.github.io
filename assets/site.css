@@ -286,3 +286,14 @@ details.more .tbl-wrap { border-radius: 8px; }
 .own-note b { color: var(--ink); }
 footer.site span:first-child { max-width: 80ch; }
 .hero .intro-2 { margin-top: 10px; }
+
+/* Why I built this: personal story section on case studies */
+.story .pull { margin: 2px 0 8px; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); font-family: var(--serif); font-size: 22px; line-height: 1.35; color: var(--ink); }
+.story .byline { font-size: 13.5px; color: var(--ink-3); margin: 0 0 18px; }
+.reads { list-style: none; padding: 0 !important; display: grid; gap: 10px; }
+.reads li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 0 !important; font-size: 15px; }
+.reads b { display: block; margin-bottom: 2px; }
+.reads .src { display: block; font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+.reads .src a { color: var(--ink-2); }
+.story .idea { margin: 0; padding: 14px 16px; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--accent) 7%, var(--panel)); font-size: 16px; }
+@media (max-width: 720px) { .story .pull { font-size: 19px; } }
