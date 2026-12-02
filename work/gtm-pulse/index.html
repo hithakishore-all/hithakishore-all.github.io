@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTM Pulse: case study · Hitha Kishore</title>
+<meta name="description" content="GTM Pulse: Everyone counts usage. GTM Pulse traces the recommendation to the buyer's reply. Problem, users, workflow, architecture, trade-offs and evaluation for a working AI prototype.">
+<link rel="canonical" href="https://hithakishore-all.github.io/work/gtm-pulse/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GTM Pulse: case study · Hitha Kishore">
+<meta property="og:description" content="GTM Pulse: Everyone counts usage. GTM Pulse traces the recommendation to the buyer's reply. Problem, users, workflow, architecture, trade-offs and evaluation for a working AI prototype.">
+<meta property="og:image" content="https://hithakishore-all.github.io/img/gtm-pulse-walkthrough-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B1F24'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23F4EFE6' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="p-pulse">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../"><b>Hitha Kishore</b><span>AI product portfolio</span></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#reading" class="hide-sm">How to read the work</a>
+      <a href="https://github.com/hithakishore-all" class="hide-sm">GitHub</a>
+      <a href="https://www.linkedin.com/in/hithakishore/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="cs-band"><div class="wrap">
+  <header class="cs-head">
+    <p class="crumb"><a href="../../#sales">← Sales &amp; GTM Intelligence</a></p>
+    <p class="kicker">Seller adoption · buyer signals · AI ROI</p>
+    <h1>GTM Pulse</h1>
+    <p class="tagline">Everyone counts usage. GTM Pulse traces the recommendation to the buyer's reply.</p>
+    <p class="summary">GTM Pulse is the measurement and learning layer for an AI GTM toolkit: Account Focus, Buying Group Intelligence, GTM Orbit and SalesLore. For every AI recommendation it asks three questions. Did the seller act on it? What did the buyer say back? Did anything move? Buyer replies and meeting notes become quote-backed signals. The account owner approves the next step, and impact is reported as AI-assisted, AI-influenced or AI-attributable. Nothing is ever sent to a buyer.</p>
+    <div class="actions"><a class="btn primary" href="https://hithakishore-all.github.io/gtm-pulse/">Live demo</a><a class="btn" href="https://hithakishore-all.github.io/gtm-pulse/#watch"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>Video</a><a class="btn" href="https://github.com/hithakishore-all/gtmpulse">Code</a></div>
+  </header>
+  <dl class="glance">
+    <div><dt>For</dt><dd>Account executives, sales managers, RevOps and GTM leaders, toolkit product managers</dd></div>
+    <div><dt>Problem</dt><dd>AI usage is counted, but nobody can show it changed what sellers did or what buyers said</dd></div>
+    <div><dt>The bet</dt><dd>Trace one recommendation to the buyer's own words, and label impact honestly</dd></div>
+    <div><dt>Status</dt><dd>Independent prototype · 8 automated tests, live Postgres and offline</dd></div>
+  </dl>
+  </div></div>
+<div class="wrap">
+  <figure style="margin:0">
+    <div class="cs-media"><video controls preload="none" playsinline poster="../../img/gtm-pulse-walkthrough-poster.jpg" src="../../img/gtm-pulse-walkthrough.mp4" aria-label="Captioned walkthrough of GTM Pulse"></video></div>
+    <figcaption class="cs-caption">Captioned walkthrough, recorded from the working app with synthetic data (no sound).</figcaption>
+  </figure>
+  <div class="cs-layout">
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+      <li><a href="#real">What's real</a></li>
+      <li><a href="#problem">Problem and opportunity</a></li>
+      <li><a href="#users">Target users</a></li>
+      <li><a href="#concept">Concept and thesis</a></li>
+      <li><a href="#journey">User journey</a></li>
+      <li><a href="#architecture">Architecture and integrations</a></li>
+      <li><a href="#decisions">Decisions and trade-offs</a></li>
+      <li><a href="#evaluation">Evaluation and metrics</a></li>
+      <li><a href="#value">Business value</a></li>
+      <li><a href="#future">Future opportunities</a></li>
+    </ol></nav>
+    <div class="cs-body">
+<section class="cs-sec" id="real" aria-labelledby="h-real"><h2 id="h-real">What's real in this prototype</h2>
+<p>An independent prototype: conceived and built independently to explore an idea. Here is what it actually does, and what it simulates.</p><div class="real"><ul><li><span class="lbl lbl-built">Built</span><span>A Node app on Postgres: one event contract across four products, a Customer Signal Engine with six classes and quote-backed fields, a validator that retries up to twice, owner-only decisions that can safely run twice, append-only outputs and a least-privilege app role</span></li><li><span class="lbl lbl-built">Built</span><span>A web console with five views, a Slack bot (<code>/pulse</code>), a read-only MCP server packaged as a one-click Claude Desktop extension, an offline mode, and 8 automated tests, including a live Postgres run</span></li><li><span class="lbl lbl-scripted">Scripted</span><span>The classifier is rules-based by default, so the demo is deterministic. A model hook can propose fields, but the validator still checks every one against the buyer's words</span></li><li><span class="lbl lbl-simulated">Simulated</span><span>Buyer replies and meeting notes are fictional rows. There is no live Gmail, Outlook or call-recorder connector yet. The holdout cohort is synthetic</span></li><li><span class="lbl lbl-synthetic">Synthetic</span><span>Every account, person, reply, meeting, pipeline figure and ROI input</span></li></ul></div>
+</section>
+<section class="cs-sec" id="problem" aria-labelledby="h-problem"><h2 id="h-problem"><span class="num">01</span>Problem and opportunity</h2>
+<p class="lead">GTM teams are buying AI faster than they can prove it works. Usage is easy to count; whether a recommendation changed a seller's action or a buyer's answer is not.</p><ul class="stats"><li><b>70%</b>of sellers say they are overwhelmed by the number of technologies their work requires<span class="src"><span class="lbl lbl-public">Public source</span> <a href="https://www.gartner.com/en/newsroom/press-releases/2024-12-18-gartner-survey-reveals-only-eleven-percent-of-sales-organizations-are-able-to-drive-commercial-success-while-executing-a-transformation">Gartner, Dec 2024</a></span></li><li><b>Over 40%</b>of agentic AI projects will be canceled by the end of 2027, citing costs, unclear business value or risk controls<span class="src"><span class="lbl lbl-public">Public source</span> <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner, Jun 2025</a></span></li><li><b>84% vs 20%</b>of organizations are increasing AI investment, vs those reporting meaningful revenue impact<span class="src"><span class="lbl lbl-public">Public source</span> <a href="https://www.deloitte.com/content/dam/assets-shared/docs/alliances/google/2026/deloitte-gc-scaling-agentic-ai.pdf">Deloitte AI Institute, 2026</a></span></li></ul><h3>The opportunity</h3><p>Every existing tool sees one slice: reply classifiers see replies, call platforms see calls, agent analytics sees prompts. The gap is the trace from a specific recommendation to the buyer's reply, across several products, with impact labeled honestly.</p>
+</section>
+<section class="cs-sec" id="users" aria-labelledby="h-users"><h2 id="h-users"><span class="num">02</span>Target users</h2>
+<ul class="users"><li><b>Account executive</b>Sees what the buyer said, the quote behind each signal, and one next step to approve.</li><li><b>Sales manager</b>Sees which recommendations reps skip and why, so coaching is about the play, not the person.</li><li><b>RevOps and GTM leaders</b>See adoption by product and impact as assisted, influenced or attributable.</li><li><b>Toolkit product manager</b>Sees acceptance, edits and overrides per product, plus feature gaps buyers name.</li></ul>
+</section>
+<section class="cs-sec" id="concept" aria-labelledby="h-concept"><h2 id="h-concept"><span class="num">03</span>Product concept and thesis</h2>
+<p class="lead">Generated is not adopted, sentiment is not intent, and influenced is not attributable.</p><ul><li><b>Two engines, never blended.</b> A Behavioral Signal Engine for sellers (viewed → selected → sent → followed up) and a Customer Signal Engine for buyers.</li><li><b>Six classes, not a sentiment score.</b> High intent, future buying, conditional, negative, product feedback and insufficient evidence. &ldquo;Budget opens next quarter&rdquo; is a timing signal, and silence is never a &ldquo;no&rdquo;.</li><li><b>No signal without a quote.</b> Every extracted field quotes the buyer's words, with an evidence ID.</li><li><b>Honest attribution.</b> &ldquo;Attributable&rdquo; is measured against a shadow-mode holdout. ROI counts only verified time saved.</li></ul>
+</section>
+<section class="cs-sec" id="journey" aria-labelledby="h-journey"><h2 id="h-journey"><span class="num">04</span>User journey and workflow</h2>
+<ol class="steps"><li>Open the <b>Signal inbox</b>. Northwind Logistics' buyer says budget opens next quarter and asks for the VP of Operations.</li><li>Read the highlighted quotes behind four fields, then watch six stages light up: capture, classify, validate, recommend, approve, hand off.</li><li><b>Approve</b> adding the VP. A hand-off goes to Buying Group Intelligence. <b>Edit</b> the meeting action, which then goes to GTM Orbit.</li><li>Open <b>Solano Energy</b>. The validator rejects a &ldquo;budget confirmed&rdquo; claim the buyer never made.</li><li>Switch <b>Viewing as</b>. Only the owner can approve.</li><li>Open <b>Adoption</b>, <b>Customer signals</b> and <b>Impact</b> for the funnel, the mix vs the holdout and the attribution ladder.</li></ol>
+</section>
+<section class="cs-sec" id="architecture" aria-labelledby="h-architecture"><h2 id="h-architecture"><span class="num">05</span>Architecture and integrations</h2>
+<div class="flow" role="img" aria-label="Flow: Account Focus, BGI, GTM Orbit, SalesLore and buyer replies feed a shared event contract, then the behavioral and customer signal engines, the validator, owner approval, and hand-offs, Slack and Claude"><span class="">Account Focus</span><span class="">BGI</span><span class="">GTM Orbit</span><span class="">SalesLore</span><span class="">Buyer replies</span><i aria-hidden="true">→</i><span class="k">Shared event contract</span><i aria-hidden="true">→</i><span class="">Behavioral engine</span><span class="">Customer signal engine</span><span class="k">Validate</span><i aria-hidden="true">→</i><span class="">Owner approves</span><i aria-hidden="true">→</i><span class="">Hand-off · Slack · Claude (MCP)</span></div><p>One <code>recommendation_id</code> follows the work from suggestion to CRM outcome. Outputs are append-only. The app uses a least-privilege role, and Claude reads through its own read-only role that sees only the governed view.</p><p class="note">Built with: Node.js · PostgreSQL · Slack bot · MCP server (Claude Desktop extension) · Salesforce optional. Full architecture notes are in the <a href="https://github.com/hithakishore-all/gtmpulse">repository</a>.</p>
+</section>
+<section class="cs-sec" id="decisions" aria-labelledby="h-decisions"><h2 id="h-decisions"><span class="num">06</span>Important decisions and trade-offs</h2>
+<ul class="decisions"><li><b>Rules first, model optional</b>Scripted classification keeps the demo deterministic and offline. A model may only propose fields.<span class="trade">Lower recall on messy real replies until a labeled set exists.</span></li><li><b>Quote or it didn't happen</b>Any field without a matching quote is rejected and retried, then escalated.<span class="trade">Some true signals are dropped rather than guessed.</span></li><li><b>Holdout for attribution</b>About 20% of recommendations are computed but withheld.<span class="trade">Fewer recommendations shown, in exchange for a number leaders can trust.</span></li><li><b>No leaderboards</b>Seller-level data is for the seller and their manager.<span class="trade">Less dramatic dashboards, more honest adoption.</span></li></ul>
+</section>
+<section class="cs-sec" id="evaluation" aria-labelledby="h-evaluation"><h2 id="h-evaluation"><span class="num">07</span>Evaluation and success metrics</h2>
+<h3>North star <span class="lbl lbl-proposed">Proposed</span></h3><p class="lead">Recommendation-to-qualified-signal rate: recommendations acted on that drew a high-intent or future-buying reply within 21 days.</p><h3>Verified today <span class="lbl lbl-measured">Measured</span></h3><ul><li>8 automated tests: determinism, validator retry, owner-only and idempotent decisions, the full API workflow, Postgres parity with the offline run, refused writes for the app and reader roles, and MCP answers with quotes and evidence IDs</li></ul><details class="more"><summary>Proposed pilot metrics</summary><div><ul><li><span class="lbl lbl-proposed">Proposed</span> Classifier precision ≥ 0.85 and recall ≥ 0.80 on 200 hand-labeled replies per class</li><li><span class="lbl lbl-proposed">Proposed</span> Unsupported claims shown: 0. Silence scored negative: 0</li><li><span class="lbl lbl-proposed">Proposed</span> Time from reply to approved next step under 4 business hours</li></ul></div></details><p class="note" style="margin-top:12px">No pilot has been run; the metrics above are proposed. Classifier scores in the demo come from templated synthetic replies and are a ceiling.</p>
+</section>
+<section class="cs-sec" id="value" aria-labelledby="h-value"><h2 id="h-value"><span class="num">08</span>Business value</h2>
+<p><span class="lbl lbl-assumption">Hypothesis</span> This is the value expected if a pilot confirms the north star. None of it is a measured outcome.</p><ul><li><b>Keep the AI budget.</b> Leaders can defend the toolkit with attributable numbers rather than usage counts.</li><li><b>Faster follow-up.</b> Buying signals reach the owner as one approvable step, with the quote attached.</li><li><b>Better products.</b> Overrides and buyer feature gaps tell each toolkit PM what to fix.</li></ul>
+</section>
+<section class="cs-sec" id="future" aria-labelledby="h-future"><h2 id="h-future"><span class="num">09</span>Future opportunities</h2>
+<ul><li>Live Gmail, Outlook and meeting-notes ingestion on a schedule</li><li>A learning loop: override reasons and signal outcomes reweight future recommendations</li><li>A Salesforce panel with the latest signal on the account page</li><li>Every portfolio product emitting the shared event contract</li></ul>
+</section>
+    </div>
+  </div>
+  <nav class="pager" aria-label="More projects">
+    <a href="../../work/saleslore/"><small>← Previous</small><b>SalesLore</b></a>
+    <a class="next" href="../../work/conviction-ai/"><small>Next →</small><b>Conviction AI</b></a>
+  </nav>
+</div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>Independently conceived and built: these are independent explorations, not commercial products. Demo data is synthetic unless a page marks a public source. Product names such as Salesforce, Snowflake, Slack, Gong and Stripe describe integrations only and imply no affiliation or endorsement.</span>
+    <span><a href="https://www.linkedin.com/in/hithakishore/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/hithakishore-all">GitHub</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.toc a')];
+  if (!('IntersectionObserver' in window) || !links.length) return;
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { links.forEach(a => a.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); }
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.cs-sec').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

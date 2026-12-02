@@ -3,7 +3,7 @@
 :root {
   --bg: #F6F2EB; --panel: #FFFDF9; --sunk: #EFE9DF; --ink: #1B1F24; --ink-2: #4A515A; --ink-3: #6E757E;
   --line: #E5DED2; --line-2: #D8CFC0;
-  --conviction: #0E7C86; --orbit: #C2410C; --readaroo: #5B3FD9; --meridian: #C62A62; --fieldwise: #2450D8; --focus: #8F5A06; --bgi: #3B4A9C; --saleslore: #0F5C50; --monetize: #B3176F;
+  --conviction: #0E7C86; --orbit: #C2410C; --readaroo: #5B3FD9; --meridian: #C62A62; --fieldwise: #2450D8; --focus: #8F5A06; --bgi: #3B4A9C; --saleslore: #0F5C50; --pulse: #1A6FA8; --monetize: #B3176F;
   --ok: #17734B; --ok-bg: #E2F2E9; --warn: #8A5300; --warn-bg: #FBEFD9; --info: #1F5FA8; --info-bg: #E3EEFA; --plum: #6A3FA8; --plum-bg: #EFE7F8; --mute-bg: #ECE7DE;
   --shadow: 0 1px 2px rgba(27,31,36,.04), 0 6px 18px rgba(27,31,36,.05);
   --serif: Fraunces, Georgia, "Times New Roman", serif;
@@ -14,7 +14,7 @@
   :root {
     --bg: #121417; --panel: #1A1D21; --sunk: #202429; --ink: #ECE8E1; --ink-2: #B4B8BE; --ink-3: #8F959C;
     --line: #2A2E34; --line-2: #383D44;
-    --conviction: #3FB6BF; --orbit: #F07B45; --readaroo: #9D8CFF; --meridian: #FF6B9B; --fieldwise: #7B98FF; --focus: #F2B84B; --bgi: #93A4F5; --saleslore: #3FCB97; --monetize: #F472D0;
+    --conviction: #3FB6BF; --orbit: #F07B45; --readaroo: #9D8CFF; --meridian: #FF6B9B; --fieldwise: #7B98FF; --focus: #F2B84B; --bgi: #93A4F5; --saleslore: #3FCB97; --pulse: #5CB8EE; --monetize: #F472D0;
     --ok: #5FD39A; --ok-bg: #16301F; --warn: #F2B84B; --warn-bg: #36290F; --info: #7FB3F2; --info-bg: #172840; --plum: #C3A6F5; --plum-bg: #2A2040; --mute-bg: #262A30;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25);
     color-scheme: dark;
@@ -30,7 +30,7 @@ img, video { max-width: 100%; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 
 /* Project accents */
-.p-orbit { --accent: var(--orbit); } .p-focus { --accent: var(--focus); } .p-bgi { --accent: var(--bgi); } .p-saleslore { --accent: var(--saleslore); }
+.p-orbit { --accent: var(--orbit); } .p-focus { --accent: var(--focus); } .p-bgi { --accent: var(--bgi); } .p-saleslore { --accent: var(--saleslore); } .p-pulse { --accent: var(--pulse); }
 .p-conviction { --accent: var(--conviction); } .p-meridian { --accent: var(--meridian); } .p-monetize { --accent: var(--monetize); }
 .p-fieldwise { --accent: var(--fieldwise); } .p-readaroo { --accent: var(--readaroo); }
 
@@ -271,7 +271,7 @@ details.more .tbl-wrap { border-radius: 8px; }
 .facts-dl dt { color: var(--accent); }
 .stackline { color: var(--accent); opacity: .85; font-weight: 500; }
 .badge { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
-.legend { border-top: 4px solid transparent; border-image: linear-gradient(90deg, var(--orbit), var(--focus), var(--bgi), var(--saleslore), var(--conviction), var(--meridian), var(--monetize), var(--fieldwise), var(--readaroo)) 1; border-image-slice: 1 0 0 0; }
+.legend { border-top: 4px solid transparent; border-image: linear-gradient(90deg, var(--orbit), var(--focus), var(--bgi), var(--saleslore), var(--pulse), var(--conviction), var(--meridian), var(--monetize), var(--fieldwise), var(--readaroo)) 1; border-image-slice: 1 0 0 0; }
 /* Case study */
 .cs-band { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 13%, var(--bg)), color-mix(in srgb, var(--accent) 4%, var(--bg))); border-bottom: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line)); margin-bottom: 28px; }
 .cs-band .glance { margin-bottom: 30px; }
