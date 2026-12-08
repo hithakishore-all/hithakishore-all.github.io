@@ -213,6 +213,30 @@ svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .next{display:flex;justify-content:flex-end}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* trust layer: identity, metering, review policy */
+.view{grid-template-columns:minmax(0,1fr)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
+.trio .panel{display:grid;gap:12px;align-content:start;padding:16px}
+.trio h2{display:flex;align-items:center;gap:8px;font-size:19px}
+.trio h2 .k{font-family:var(--mono);font-size:11px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.trio .kv{font-size:13.5px}
+.trio .kv dd{min-width:0;overflow-wrap:anywhere}
+.scopes{display:flex;flex-wrap:wrap;gap:6px}
+.mev{font-family:var(--mono);font-size:12px;display:grid;gap:4px;color:var(--muted)}
+.mev div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.mev div:last-child{border-bottom:0}
+.agentpick{display:flex;gap:6px;flex-wrap:wrap}
+.agentpick button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 12px 4px 4px;font-size:13.5px}
+.agentpick button .logo{width:24px;height:24px;font-size:12px;border-radius:999px}
+.agentpick button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);font-weight:600}
+.stores td:first-child{font-weight:600;white-space:nowrap}
+.stores td.mer{background:var(--accent-soft)}
+.passport{font-family:var(--mono);font-size:12px;line-height:1.55;background:var(--sunk);border-radius:8px;padding:12px;margin:0;overflow-x:auto;white-space:pre;max-height:340px}
+.ready{display:grid;gap:8px;font-size:13.5px}
+.ready div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px}
+.ready b{font-weight:600}
+
 /* walkthrough video above the clickable demo */
 .watchwrap{padding-block:24px 8px;display:grid;gap:14px}
 .watch{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
@@ -351,7 +375,7 @@ const QUEUE=[
 const CHECKNAMES={manifest:"Tool manifest valid",scopes:"Least-privilege scopes",privacy:"Privacy and retention terms",evals:"Task evals at 90% or more",latency:"p95 latency under 5s",injection:"Prompt-injection suite"};
 
 // ---------- state ----------
-const S={step:"discover",cat:"All",q:"",listing:"orbit",agent:"orbit",plan:"annual",pay:"commit",bought:false,deployed:false,surface:"chat",calls:0,spend:0,ran:{},sel:"q1",qs:{},
+const S={step:"discover",cat:"All",q:"",listing:"orbit",agent:"orbit",plan:"annual",pay:"commit",bought:false,deployed:false,surface:"chat",calls:0,spend:0,ran:{},sel:"q1",qs:{},trust:"fieldwise",meter:[],
   dep:{groups:{"Sales AEs":true,"SDRs":true,"RevOps":true,"Marketing":false},tools:{account_brief:true,buying_signals:true,draft_outreach:true,sync_to_crm:false},humanWrite:true,pii:true,cap:"2000"},log:[]};
 
 const STEPS=[
@@ -361,6 +385,7 @@ const STEPS=[
  {g:"Buyer",id:"deploy",t:"Deploy"},
  {g:"Buyer",id:"use",t:"Use"},
  {g:"Operator",id:"review",t:"Review queue"},
+ {g:"Operator",id:"trust",t:"Trust layer"},
  {g:"Operator",id:"health",t:"Health"},
 ];
 const $=s=>document.querySelector(s);
@@ -372,7 +397,7 @@ function logo(l){const i=L.indexOf(l);const c=l.c||COLORS[(i<0?0:i)%COLORS.lengt
 const byId=id=>L.find(l=>l.id===id);
 function stamp(t){const d=new Date();S.log.unshift({t:d.toTimeString().slice(0,5),m:t})}
 
-function doneFor(id){return {discover:true,evaluate:S.step!=="discover",buy:S.bought,deploy:S.deployed,use:S.calls>0,review:Object.keys(S.qs).length>0,health:false}[id]}
+function doneFor(id){return {discover:true,evaluate:S.step!=="discover",buy:S.bought,deploy:S.deployed,use:S.calls>0,review:Object.keys(S.qs).length>0,trust:false,health:false}[id]}
 function renderRail(){
   let html="",g="";
   STEPS.forEach((s,i)=>{
@@ -382,7 +407,7 @@ function renderRail(){
   });
   $("#rail").innerHTML=html;
   $("#roleBadge").textContent=(STEPS.find(s=>s.id===S.step)||{}).g==="Operator"?"Marketplace operator":"Buyer view";
-  const who=S.step==="use"?S.agent:S.step==="evaluate"?S.listing:"orbit";
+  const who=S.step==="use"?S.agent:S.step==="evaluate"?S.listing:S.step==="trust"?S.trust:"orbit";
   const ws=$("#wsName");if(ws)ws.textContent=who==="conviction"?"Northwind Capital":who==="credits"?"Northwind Software":who==="readaroo"?"Personal account":who==="fieldwise"?"Northwind Field Service":"Northwind Freight";
 }
 function go(id){S.step=id;try{localStorage.setItem("meridian-step",id)}catch(e){}if(location.hash!=="#"+id){try{history.replaceState(null,"","#"+id)}catch(e){}}render();const hd=document.querySelector(".top"),y=hd?hd.getBoundingClientRect().top+window.scrollY:0;if(window.scrollY>y)window.scrollTo({top:y})}
@@ -434,6 +459,7 @@ function vEvaluate(){
      <div class="panel pad" style="display:grid;gap:10px"><h2>Where it runs</h2><div class="surfaces">${D.surf.map(s=>`<div class="surf"><b>${s[0]}</b>${esc(s[1])}</div>`).join("")}</div><p class="muted" style="font-size:13px">Built once as an MCP server. The marketplace handles identity, policy and billing on every surface.</p></div>
     </div>
     <div class="view">
+     ${TRUST[l.id]?`<div class="panel pad" style="display:grid;gap:10px"><h3>Store-ready</h3><div class="ready"><div><b>Identity</b><span>${TRUST[l.id].agentId} · acts for a named person, scoped by IT</span></div><div><b>Metering</b><span>${TRUST[l.id].price?`$0.04 per tool call · capped per workspace`:"Free · never billed"}</span></div><div><b>Review</b><span>Policy ${REVIEW_POLICY.v} · last reviewed ${TRUST[l.id].reviewed}</span></div></div><button class="btn" data-trustopen="${l.id}" style="justify-self:start">See its trust record →</button></div>`:""}
      <div class="panel pad" style="display:grid;gap:12px"><h3>Marketplace review</h3><ul class="checks">${checks.map(c=>`<li><span class="dot ok">✓</span>${c}</li>`).join("")}</ul><p class="muted" style="font-size:13px">Re-reviewed on every version that adds a scope.</p></div>
      <div class="panel pad"><dl class="kv">${D.kv.map(k=>`<dt>${k[0]}</dt><dd class="num">${esc(k[1])}</dd>`).join("")}</dl></div>
      <div class="panel pad" style="display:grid;gap:8px"><h3>Other featured listings</h3>${others.map(o=>`<button class="row" data-listing="${o.id}" style="border:0;background:none;padding:4px 0;color:var(--fg);text-align:left">${logo(o)}<span><b style="font-weight:600">${o.n}</b><br><span class="muted" style="font-size:13px">${o.cat}</span></span></button>`).join("")}</div>
@@ -590,7 +616,8 @@ function stageHtml(){
   }
   return items.map(it=>{
     const p=a.prompts.find(x=>x.id===it.id);
-    const tr=`<div class="trace">${traceFor(it.id).map(x=>`<div>${x}</div>`).join("")}</div>`;
+    const TI=TRUST[S.agent];
+    const tr=`<div class="trace">${TI?`<div><span class="ok">✓ identity</span> ${TI.agentId} acting for ${esc(TI.who)} · token expires in 15 min</div>`:""}${traceFor(it.id).map(x=>`<div>${x}</div>`).join("")}</div>`;
     let body;
     if(p.write&&!it.approved&&!it.denied){
       const call=it.id==="sync"?`sync_to_crm(account=A-20931, note="Brief + next step: cutover-risk deck before Nov 12")`:it.id==="publish"?`publish_price_book(name="Pro credits v1", price=0.104, status="finance review")`:it.id==="handoff"?`start_procedure(case=C104, procedure="T-IND v1", technician="teo")`:`export_to_deal_room(deal=D-3307, file="Halden Series B memo")`;
@@ -660,7 +687,91 @@ function vHealth(){
   </section>`;
 }
 
-const VIEWS={discover:vDiscover,evaluate:vEvaluate,buy:vBuy,deploy:vDeploy,use:vUse,review:vReview,health:vHealth};
+
+// ---------- trust layer: the three things every agent store needs ----------
+// Per featured agent: who it is and who it acts for (identity), how its work is counted and paid (metering),
+// and the published rules it was reviewed against (review policy). Exported as one "agent passport".
+const REVIEW_POLICY={v:"v3",published:"Oct 1, 2026",
+ triggers:["A new or wider data scope","A new tool that writes","A model or provider change","Task evals drop below 90%","A prompt-injection test fails","Data older than its category's freshness bar"]};
+const TRUST={
+ orbit:{agentId:"agt_orbit_7f3k",ver:"v1.3",pub:"Orbit Labs",domain:"orbitlabs.example",ws:"Northwind Freight",who:"Jordan Lee",group:"Sales AEs",
+  read:["crm.accounts","crm.opportunities","web.firmographics"],write:["crm.notes"],writeNote:"off until IT allows it",
+  chain:"Calls Fieldnote Firmographics as itself. Fieldnote sees Orbit's ID, never Jordan's.",
+  unit:"Tool call",price:0.04,pay:"Draw-down on Northwind's platform commitment",cap:2000,payout:"85% to Orbit Labs, 15% marketplace fee",
+  reviewed:"Oct 28, 2026",status:["warn","Listed · v1.4 waiting on re-review"],why:"v1.4 adds a CRM write tool. Existing installs keep v1.3 until IT re-consents."},
+ conviction:{agentId:"agt_conviction_2q9m",ver:"v2.1",pub:"Conviction AI",domain:"conviction.example",ws:"Northwind Capital",who:"Avery Chen",group:"Deal team",
+  read:["deals.pipeline","filings.public","funding.rounds"],write:["dealroom.files"],writeNote:"needs approval on every run",
+  chain:"No calls to other agents.",
+  unit:"Tool call",price:0.04,pay:"Draw-down on Northwind Capital's commitment",cap:3000,payout:"85% to Conviction AI, 15% marketplace fee",
+  reviewed:"Oct 12, 2026",status:["good","Listed"],why:"Passed all six checks. Unconfirmed facts are shown as unknown, never estimated."},
+ credits:{agentId:"agt_credits_8d1r",ver:"v1.2",pub:"Credit Simulator",domain:"creditsim.example",ws:"Northwind Software",who:"Sam Ortiz",group:"Pricing",
+  read:["billing.usage","billing.plans"],write:["pricebook.drafts"],writeNote:"needs approval; finance review before publish",
+  chain:"No calls to other agents.",
+  unit:"Tool call",price:0.04,pay:"Monthly platform invoice",cap:1500,payout:"85% to Credit Simulator, 15% marketplace fee",
+  reviewed:"Sep 2, 2026",status:["good","Listed"],why:"Runs inside the buyer's data account. Price books stay drafts until finance signs off."},
+ fieldwise:{agentId:"agt_fieldwise_4c6p",ver:"v1.0",pub:"Fieldwise",domain:"fieldwise.example",ws:"Northwind Field Service",who:"Ana Torres",group:"Service desk",
+  read:["service.cases","assets.register","manuals.by_revision","cases.history"],write:["procedures.assign"],writeNote:"needs a named approver on every run",
+  chain:"No calls to other agents.",
+  unit:"Tool call",price:0.04,pay:"Draw-down on Northwind Field Service's commitment",cap:1000,payout:"85% to Fieldwise, 15% marketplace fee",
+  reviewed:"Nov 6, 2026",status:["good","Listed"],why:"Passed all six checks. Steps must cite a manual page; it gives none until the model is confirmed."},
+ readaroo:{agentId:"agt_readaroo_6h2w",ver:"v2.0",pub:"Readaroo",domain:"readaroo.example",ws:"Jordan's personal account",who:"Jordan Lee",group:"Owner",
+  read:["library.cards","library.catalog"],write:["library.holds"],writeNote:"you confirm every borrow",
+  chain:"No calls to other agents.",
+  unit:"Not metered",price:0,pay:"Free; never touches a company bill",cap:0,payout:"No fees",
+  reviewed:"Oct 20, 2026",status:["good","Listed · all audiences"],why:"Consumer listing: also checked for all-audience suitability, and kids' shelves exclude mature titles."}
+};
+const STORES=[
+ {k:"Identity",c:"Seller accounts are registered and reviewed; agent purchases run through the buyer's own cloud account.",r:"Each outside agent registers with its own identity, separate from the person it works for, and admins limit what it can do.",a:"Developer accounts and app review today; how agents will be identified is not announced.",m:"An agent ID per version, the person and group it acts for, and a short-lived token scoped to what IT enabled."},
+ {k:"Metering",c:"Agent purchases land on the existing cloud bill, inside the budgets and approval rules finance already uses.",r:"Registration comes first; metering of agent work is expected to follow.",a:"Store billing and subscriptions, if agents follow the app model.",m:"A meter event for every tool call, billed to the buyer's commitment or invoice, capped per workspace, with the partner's share calculated."},
+ {k:"Review policy",c:"Sellers go through the same registration and review as any other listing.",r:"Admins see what each agent can write before any metering starts.",a:"Reported plans to review agent integrations like apps; nothing announced.",m:"A published policy, six automated checks before listing, and re-review whenever a version widens what the agent can touch."}
+];
+function passport(id){
+  const T=TRUST[id], l=byId(id);
+  return {agent_id:T.agentId,name:l.n,version:T.ver,
+   identity:{publisher:T.pub,verified_domain:T.domain,acts_for:{person:T.who,group:T.group,workspace:T.ws},credential:"gateway-signed token, expires in 15 min",scopes:{read:T.read,write:T.write.map(w=>w+" ("+T.writeNote+")")},calls_other_agents:T.chain},
+   metering:T.price?{unit:"tool_call",price_usd:T.price,billed_to:T.pay,monthly_cap_usd:T.cap,partner_share:"85%"}:{unit:"none",billed_to:"nobody: free consumer listing"},
+   review:{policy:"Meridian review policy "+REVIEW_POLICY.v,last_reviewed:T.reviewed,status:T.status[1],checks:Object.values(CHECKNAMES).concat(id==="readaroo"?["All-audience suitability"]:[]),re_review_when:REVIEW_POLICY.triggers}};
+}
+function vTrust(){
+  const id=TRUST[S.trust]?S.trust:"fieldwise", T=TRUST[id], l=byId(id);
+  const ev=S.meter.filter(m=>m.a===id);
+  const spent=ev.reduce((a,m)=>a+m.c,0);
+  const json=JSON.stringify(passport(id),null,2);
+  return `<section class="view">
+   <div class="head"><span class="eyebrow">Operator · Trust layer</span><h1>Identity, metering and review: what every agent store needs</h1>
+    <p class="muted">Agents are now sold through storefronts: cloud marketplaces, CRM agent registries and, soon, consumer app stores. Each one has to know who an agent is and who it acts for, count and bill its work, and publish the rules it was reviewed against. Meridian keeps all three in one gateway and exports them as an agent passport.</p></div>
+   <div class="agentpick" role="group" aria-label="Choose an agent">${FEATURED.map(f=>`<button data-trust="${f}" aria-pressed="${f===id}">${logo(byId(f))}${byId(f).n}</button>`).join("")}</div>
+   <div class="trio">
+    <div class="panel"><h2><span class="k">1</span>Identity</h2>
+     <p class="muted" style="font-size:13.5px">Who the agent is, and who it acts for on this call.</p>
+     <dl class="kv"><dt>Agent ID</dt><dd class="mono">${T.agentId}</dd><dt>Version</dt><dd>${T.ver}</dd><dt>Publisher</dt><dd>${esc(T.pub)} <span class="pill good">Domain verified</span><br><span class="muted mono" style="font-size:12px">${T.domain}</span></dd><dt>Acts for</dt><dd>${esc(T.who)} · ${esc(T.group)}<br><span class="muted" style="font-size:12.5px">${esc(T.ws)}</span></dd><dt>Credential</dt><dd>Gateway-signed token, 15-minute expiry</dd></dl>
+     <div style="display:grid;gap:6px"><span class="eyebrow">Scopes IT enabled</span><div class="scopes">${T.read.map(r=>`<span class="pill mono">${r}</span>`).join("")}${T.write.map(w=>`<span class="pill warn mono" title="${esc(T.writeNote)}">${w} · write</span>`).join("")}</div><span class="muted" style="font-size:12.5px">Writes: ${esc(T.writeNote)}.</span></div>
+     <div class="note" style="font-size:13px"><b>Agent to agent.</b> ${esc(T.chain)}</div>
+    </div>
+    <div class="panel"><h2><span class="k">2</span>Metering</h2>
+     <p class="muted" style="font-size:13.5px">How the work is counted, capped and paid for.</p>
+     <dl class="kv"><dt>Unit</dt><dd>${T.unit}${T.price?` · $${T.price.toFixed(2)}`:""}</dd><dt>Billed to</dt><dd>${esc(T.pay)}</dd><dt>Monthly cap</dt><dd class="num">${T.cap?"$"+fmt(T.cap):"None needed"}</dd><dt>Partner share</dt><dd>${esc(T.payout)}</dd></dl>
+     <div style="display:grid;gap:6px"><span class="eyebrow">Meter events this session</span>
+      ${!T.price?`<p class="muted" style="font-size:13px">Free listing: runs are logged for audit but never billed.</p>`:ev.length?`<div class="mev">${ev.slice(0,6).map(m=>`<div><span>${m.t} · ${m.tool}</span><span>${m.u} × $0.04 = $${m.c.toFixed(2)}</span></div>`).join("")}</div><p style="font-size:13px"><b class="num">$${spent.toFixed(2)}</b> <span class="muted">of $${fmt(T.cap)} this month</span></p>`:`<p class="muted" style="font-size:13px">None yet. Run ${esc(l.n)} in <button class="btn" data-go="use" data-trustrun="${id}" style="padding:2px 8px;font-size:13px">Use</button> and each tool call appears here.</p>`}
+     </div>
+    </div>
+    <div class="panel"><h2><span class="k">3</span>Review policy</h2>
+     <p class="muted" style="font-size:13.5px">The published rules it was checked against, and when it is checked again.</p>
+     <dl class="kv"><dt>Policy</dt><dd>Meridian review policy ${REVIEW_POLICY.v}<br><span class="muted" style="font-size:12.5px">Published ${REVIEW_POLICY.published}</span></dd><dt>Last review</dt><dd>${T.reviewed}</dd><dt>Status</dt><dd><span class="pill ${T.status[0]}">${T.status[1]}</span></dd></dl>
+     <ul class="checks">${Object.values(CHECKNAMES).concat(id==="readaroo"?["All-audience suitability"]:[]).map(c=>`<li><span class="dot ok">✓</span>${c}</li>`).join("")}</ul>
+     <div style="display:grid;gap:4px"><span class="eyebrow">Re-reviewed when</span><ul style="margin:0;padding-left:18px;font-size:13px;color:var(--muted)">${REVIEW_POLICY.triggers.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+     <div class="note" style="font-size:13px">${esc(T.why)}</div>
+    </div>
+   </div>
+   <div class="panel"><div class="pad" style="padding-bottom:6px"><h2>Every storefront asks for the same three things</h2><p class="muted" style="margin-top:4px;font-size:13.5px">What each kind of store asks a publisher for today, and the Meridian record that answers it. Market notes as of December 2026; consumer agent stores are reported, not announced.</p></div>
+    <div class="tablebox"><table class="stores"><thead><tr><th></th><th>Cloud marketplace</th><th>CRM agent registry</th><th>Consumer app store</th><th>Meridian answers with</th></tr></thead><tbody>
+     ${STORES.map(r=>`<tr><td>${r.k}</td><td class="muted">${r.c}</td><td class="muted">${r.r}</td><td class="muted">${r.a}</td><td class="mer">${r.m}</td></tr>`).join("")}
+    </tbody></table></div></div>
+   <div class="panel pad" style="display:grid;gap:10px"><div class="row" style="justify-content:space-between"><div><h2>Agent passport: ${esc(l.n)}</h2><p class="muted" style="font-size:13.5px">One record a publisher can attach to any storefront listing. The gateway signs it; storefronts read it.</p></div><button class="btn" id="copyPass">Copy JSON</button></div>
+    <pre class="passport" id="passText">${esc(json)}</pre></div>
+  </section>`;
+}
+const VIEWS={discover:vDiscover,evaluate:vEvaluate,buy:vBuy,deploy:vDeploy,use:vUse,review:vReview,trust:vTrust,health:vHealth};
 function render(){renderRail();app.innerHTML=(VIEWS[S.step]||vDiscover)();bind()}
 
 function bind(){
@@ -688,17 +799,21 @@ function bind(){
     const it={id:p.id,k:String(Date.now()),approved:false};
     if(p.write&&S.agent==="orbit"&&!dep.humanWrite)it.approved=true;
     S.ran[key].push(it);
-    if(!p.write||it.approved){if(a.metered){S.calls+=2;S.spend+=0.08}stamp(`${p.tool} called by ${S.agent==="fieldwise"?"Ana Torres":"Jordan Lee"} via ${S.surface}`)}
+    if(!p.write||it.approved){if(a.metered){S.calls+=2;S.spend+=0.08}stamp(`${p.tool} called by ${(TRUST[S.agent]||{}).who||"Jordan Lee"} via ${S.surface}`);if(a.metered)S.meter.unshift({t:NOW(),a:S.agent,tool:p.tool,u:2,c:0.08})}
     render();const st=$("#stage");if(st&&st.lastElementChild)st.lastElementChild.scrollIntoView({block:"nearest"});
   });
   app.querySelectorAll("[data-approve],[data-deny]").forEach(b=>b.onclick=()=>{
     const k=b.dataset.approve||b.dataset.deny, key=S.agent+":"+S.surface;
     const it=(S.ran[key]||[]).find(x=>x.k===k);if(!it)return;
     const tool=AGENTS[S.agent].prompts.find(x=>x.id===it.id).tool;
-    if(b.dataset.approve){it.approved=true;S.calls+=1;S.spend+=0.04;stamp(`${tool} write approved by ${S.agent==="fieldwise"?"Ana Torres":"Jordan Lee"}`)}else{it.denied=true;stamp(`${tool} write declined`)}
+    if(b.dataset.approve){it.approved=true;S.calls+=1;S.spend+=0.04;stamp(`${tool} write approved by ${(TRUST[S.agent]||{}).who||"Jordan Lee"}`);if(AGENTS[S.agent].metered)S.meter.unshift({t:NOW(),a:S.agent,tool,u:1,c:0.04})}else{it.denied=true;stamp(`${tool} write declined`)}
     render();
   });
   app.querySelectorAll("[data-sel]").forEach(r=>{const f=()=>{S.sel=r.dataset.sel;render()};r.onclick=f;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
+  app.querySelectorAll("[data-trust]").forEach(b=>b.onclick=()=>{S.trust=b.dataset.trust;render()});
+  app.querySelectorAll("[data-trustopen]").forEach(b=>b.onclick=()=>{S.trust=b.dataset.trustopen;go("trust")});
+  app.querySelectorAll("[data-trustrun]").forEach(b=>b.addEventListener("click",()=>{S.agent=b.dataset.trustrun;S.surface="chat"}));
+  const cp=$("#copyPass");if(cp)cp.onclick=()=>{const t=$("#passText").textContent;const done=()=>toast("Passport copied.");try{navigator.clipboard.writeText(t).then(done,()=>{const r=document.createRange();r.selectNodeContents($("#passText"));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast("Selected. Press Ctrl+C or Cmd+C to copy.")})}catch(e){toast("Select the text to copy it.")}};
   app.querySelectorAll("[data-decide]").forEach(b=>b.onclick=()=>{S.qs[S.sel]=b.dataset.decide;toast(`${(QUEUE.find(q=>q.id===S.sel)||{}).l}: ${b.dataset.decide.toLowerCase()}`);render()});
 }
 
