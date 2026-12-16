@@ -2,6 +2,12 @@
 
 Live at **https://hithakishore-all.github.io**: independently conceived AI products and interactive prototypes, each built end to end to explore a question, an opportunity or a product hypothesis. Each has a live demo that runs in the browser on synthetic data, and a case study covering the problem, users, workflow, architecture, trade-offs, evaluation and business value.
 
+**New, December 2026: GTM Orbit version 2, Quota Gap**
+
+[![GTM Orbit version 2 walkthrough](https://hithakishore-all.github.io/gtm-orbit/docs/video/gtm-orbit-v2-preview.gif)](https://hithakishore-all.github.io/gtm-orbit/watch.html)
+
+[▶ Watch the 3-minute walkthrough](https://hithakishore-all.github.io/gtm-orbit/watch.html) · [Why I added it](https://hithakishore-all.github.io/work/gtm-orbit/#quota-gap)
+
 | Domain | Project | Demo | Case study | Code |
 | --- | --- | --- | --- | --- |
 | Sales & GTM Intelligence | **GTM Orbit** (flagship) · agentic go-to-market | [demo](https://hithakishore-all.github.io/gtm-orbit/) | [case study](https://hithakishore-all.github.io/work/gtm-orbit/) | [repo](https://github.com/hithakishore-all/gtm-orbit) |

@@ -319,3 +319,9 @@ footer.site span:first-child { max-width: 80ch; }
 .rule-table td:first-child { font-weight: 600; }
 .flagship .media .pill { left: auto; right: 12px; }
 .story .idea + .tbl-wrap { margin-top: 16px; }
+
+/* Flagship plays the full walkthrough in place */
+.flagship .media.player { aspect-ratio: 16 / 10; }
+.player-note { margin: 10px 24px 0; font-size: 13.5px; color: var(--ink-3); }
+.player-note a { color: var(--ink-2); }
+@media (max-width: 900px) { .player-note { order: 1; margin: 10px 18px 0; } }
