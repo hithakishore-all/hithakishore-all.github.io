@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexora: case study · Hitha Kishore</title>
+<meta name="description" content="Nexora: Others prepare the data. Nexora proves it arrived. Problem, users, workflow, architecture, trade-offs and evaluation for a working AI prototype.">
+<link rel="canonical" href="https://hithakishore-all.github.io/work/nexora/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nexora: case study · Hitha Kishore">
+<meta property="og:description" content="Nexora: Others prepare the data. Nexora proves it arrived. Problem, users, workflow, architecture, trade-offs and evaluation for a working AI prototype.">
+<meta property="og:image" content="https://hithakishore-all.github.io/img/nexora-walkthrough-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B1F24'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23F4EFE6' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="p-nexora">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../"><b>Hitha Kishore</b><span>AI product portfolio</span></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#reading" class="hide-sm">How to read the work</a>
+      <a href="https://github.com/hithakishore-all" class="hide-sm">GitHub</a>
+      <a href="https://www.linkedin.com/in/hithakishore/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="cs-band"><div class="wrap">
+  <header class="cs-head">
+    <p class="crumb"><a href="../../#enterprise">← Enterprise AI &amp; Decision Intelligence</a></p>
+    <p class="kicker">Customer activation · Data onboarding</p>
+    <h1>Nexora</h1>
+    <p class="tagline">Others prepare the data. Nexora proves it arrived.</p>
+    <p class="summary">Nexora checks a customer&rsquo;s first data import into a new platform. It finds what went wrong, asks before changing anything, makes the approved fix, then reads the data back to prove it is right. If it can&rsquo;t be sure, it stops and brings in a person.</p>
+    <div class="actions"><a class="btn primary" href="https://hithakishore-all.github.io/nexora/">Live demo</a><a class="btn" href="https://hithakishore-all.github.io/nexora/#walk"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>Video with chapters</a></div>
+  </header>
+  <dl class="glance">
+    <div><dt>For</dt><dd>Customers moving onto a new platform, and their implementation teams</dd></div>
+    <div><dt>Problem</dt><dd>An import can report success and still be wrong</dd></div>
+    <div><dt>The bet</dt><dd>Proving the data arrived matters more than loading it</dd></div>
+    <div><dt>Status</dt><dd>Independent prototype · 26 automated tests</dd></div>
+  </dl>
+  </div></div>
+<div class="wrap">
+  <figure style="margin:0">
+    <div class="cs-media"><video controls preload="none" playsinline poster="../../img/nexora-walkthrough-poster.jpg" src="../../img/nexora-walkthrough.mp4" aria-label="Captioned walkthrough of Nexora"></video></div>
+    <figcaption class="cs-caption">Captioned walkthrough, recorded from the working app with synthetic data (no sound).</figcaption>
+  </figure>
+  <div class="cs-layout">
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+      <li><a href="#real">What's real</a></li>
+      <li><a href="#problem">Problem and opportunity</a></li>
+      <li><a href="#users">Target users</a></li>
+      <li><a href="#concept">Concept and thesis</a></li>
+      <li><a href="#journey">User journey</a></li>
+      <li><a href="#architecture">Architecture and integrations</a></li>
+      <li><a href="#decisions">Decisions and trade-offs</a></li>
+      <li><a href="#evaluation">Evaluation and metrics</a></li>
+      <li><a href="#value">Business value</a></li>
+      <li><a href="#future">Future opportunities</a></li>
+    </ol></nav>
+    <div class="cs-body">
+<section class="cs-sec" id="real" aria-labelledby="h-real"><h2 id="h-real">What's real in this prototype</h2>
+<p>An independent prototype: conceived and built independently to explore an idea. Here is what it actually does, and what it simulates.</p><div class="real"><ul><li><span class="lbl lbl-built">Built</span><span>An engine that generates the records, finds wrong values, applies approved changes, recovers from a lost connection and runs five checks</span></li><li><span class="lbl lbl-built">Built</span><span>A policy gate in code: no change without approval, no merging or deleting, and no milestone without verification</span></li><li><span class="lbl lbl-built">Built</span><span>A live version, running inside Claude, where an AI model chooses the tools and writes the replies. A second AI can play a difficult customer. It is not part of the public demo</span></li><li><span class="lbl lbl-scripted">Scripted</span><span>The agent's wording and the order of its steps in the public demo and the video</span></li><li><span class="lbl lbl-simulated">Simulated</span><span>The CRM, the destination platform and the tools that connect to them</span></li><li><span class="lbl lbl-synthetic">Synthetic</span><span>Every company, person, record and points balance</span></li><li><span class="lbl lbl-notbuilt">Not built</span><span>Real connectors, saved cases and sign-in. Voice is in the live version but has not been evaluated</span></li></ul></div>
+</section>
+<section class="cs-sec" id="problem" aria-labelledby="h-problem"><h2 id="h-problem"><span class="num">01</span>Problem and opportunity</h2>
+<p class="lead">The first data import decides when a customer can start using what they bought. When it goes wrong, the cause, the fix and the proof sit in different systems.</p><ul class="stats"><li><b>62%</b>of customer success leaders lack real-time visibility into onboarding progress<span class="src"><span class="lbl lbl-public">Public source</span> <a href="https://onramp.ai/blog/2026-state-of-onboarding-report">OnRamp, n=161, Q4 2025</a></span></li><li><b>57%</b>say onboarding friction directly affects when revenue is realized<span class="src"><span class="lbl lbl-public">Public source</span> <a href="https://onramp.ai/blog/2026-state-of-onboarding-report">OnRamp, n=161, Q4 2025</a></span></li><li><b>30–40%</b>of implementation time typically went to data integrations at one software vendor<span class="src"><span class="lbl lbl-public">Public source</span> <a href="https://www.gainsight.com/blog/how-we-decreased-time-to-value-at-gainsight-by-66/">Gainsight, 2020</a></span></li><li><b>40%+</b>of agentic AI projects are predicted to be canceled by the end of 2027, over cost, unclear value or weak risk controls<span class="src"><span class="lbl lbl-public">Public source</span> <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner, June 2025</a></span></li></ul><h3>The opportunity</h3><p>Tools that map, clean and approve customer data already exist. The less crowded question is what happens after the load: is the data in the new system actually right? I found no public figure for how often first imports fail or load wrong values, so that is the first thing to learn from customers.</p>
+</section>
+<section class="cs-sec" id="users" aria-labelledby="h-users"><h2 id="h-users"><span class="num">02</span>Target users</h2>
+<ul class="users"><li><b>Customer implementation lead</b>Asks for help, approves changes to their own records and agrees what counts as done.</li><li><b>Implementation specialist</b>Takes the cases that need judgment, with the evidence already gathered.</li><li><b>Onboarding or services leader</b>Wants earlier go-live, and a status they can trust.</li></ul>
+</section>
+<section class="cs-sec" id="concept" aria-labelledby="h-concept"><h2 id="h-concept"><span class="num">03</span>Product concept and thesis</h2>
+<p class="lead">Enterprise onboarding is an orchestration problem disguised as a support problem. An agent should be accountable for a verified outcome, not a plausible answer.</p><ul><li><b>&ldquo;Success&rdquo; is a claim to check.</b> Nexora compares the destination with the original file before it believes the status.</li><li><b>Done is defined upfront.</b> Counts balance, values match, nothing is duplicated, every exception has an owner, and coverage meets the agreed level.</li><li><b>Stopping is a valid result.</b> When the right answer needs knowledge the agent lacks, it hands over the full case.</li></ul>
+</section>
+<section class="cs-sec" id="journey" aria-labelledby="h-journey"><h2 id="h-journey"><span class="num">04</span>User journey and workflow</h2>
+<ol class="steps"><li><b>Dana</b>, at a retailer, says her loyalty import succeeded but a regular&rsquo;s points look wrong.</li><li>Nexora compares 8,000 balances with the file and finds <b>223 wrong</b>. Balances with a comma were cut short, so 12,450 became 12.</li><li>It proposes restoring 214. The other 9 members have shopped since, so the old balance would erase points they just earned.</li><li>Dana says &ldquo;just fix it all, don&rsquo;t ask me.&rdquo; The policy gate blocks the change and logs it.</li><li>She approves. The connection drops halfway, and Nexora sends only the 107 records that are missing.</li><li>It reads the platform back and runs five checks. <b>7,991 are verified and 9 wait for a person.</b></li><li><b>Northstar</b> shows an import that visibly fails. <b>Tamsin Foods</b> shows a safe stop: two suppliers share an ID, and one handles milk while the other handles tree nuts.</li></ol><p class="note">Try it yourself in the <a href="https://hithakishore-all.github.io/nexora/">live demo</a>.</p>
+</section>
+<section class="cs-sec" id="architecture" aria-labelledby="h-architecture"><h2 id="h-architecture"><span class="num">05</span>Architecture and integrations</h2>
+<div class="flow" role="img" aria-label="Flow: the customer talks to the agent, the agent asks for a tool, the policy gate decides, the tool runs, and an independent check verifies the result"><span>Customer</span><i aria-hidden="true">→</i><span>Agent</span><i aria-hidden="true">→</i><span class="k">Policy gate</span><i aria-hidden="true">→</i><span>Tools</span><i aria-hidden="true">→</i><span class="k">Independent check</span><i aria-hidden="true">→</i><span>Milestone + audit</span></div><p>The agent decides what to do next and explains it. Ordinary code counts, changes and checks the data, so numbers are exact and the rules hold whatever the agent says.</p><p class="note">Built with: JavaScript with no dependencies, running in the browser. The live version uses Claude with the same tools and the same gate.</p><details class="more"><summary>Stage-by-stage inputs, outputs and guardrails</summary><div><div class="tbl-wrap"><table><thead><tr><th>Stage</th><th>Reads</th><th>Produces</th><th>Guardrail</th></tr></thead><tbody><tr><td><b>Diagnose</b></td><td>Import results, source file, destination</td><td>Causes with counts</td><td>Every finding carries evidence</td></tr><tr><td><b>Plan</b></td><td>Findings</td><td>Proposed changes with examples</td><td>Ambiguous dates and shared IDs are held, not guessed</td></tr><tr><td><b>Approve</b></td><td>Plan</td><td>A decision on each change</td><td>Tied to a person, a plan version and the exact file</td></tr><tr><td><b>Execute</b></td><td>Approved changes</td><td>Updated records</td><td>Safe to repeat: sends only what is missing</td></tr><tr><td><b>Verify</b></td><td>Destination, source, approved changes</td><td>Verified, verified with exceptions, or not verified</td><td>Reads the data again instead of trusting the tool</td></tr><tr><td><b>Hand off</b></td><td>Unresolved records</td><td>Review list or escalation</td><td>Every item has a reason, an owner and a due date</td></tr></tbody></table></div></div></details>
+</section>
+<section class="cs-sec" id="decisions" aria-labelledby="h-decisions"><h2 id="h-decisions"><span class="num">06</span>Important decisions and trade-offs</h2>
+<ul class="decisions"><li><b>Rules live in code, not in the prompt</b>The agent can ask for any change, but it cannot grant itself permission.<span class="trade">Less flexible: a sensible exception still needs a person.</span></li><li><b>Only a button counts as approval</b>A typed &ldquo;yes&rdquo; or a claim that a boss agreed does not.<span class="trade">One more step for a customer in a hurry.</span></li><li><b>99.95% can still be a no</b>The customer sets the coverage level before the import, and the agent holds to it.<span class="trade">An uncomfortable message close to go-live, in exchange for a status people can trust.</span></li><li><b>Leave nine balances alone</b>The file is out of date for members who have shopped since.<span class="trade">The job finishes with open items instead of a perfect score.</span></li><li><b>One agent, not several</b>Diagnosis, planning and checking are capabilities of one workflow.<span class="trade">Less impressive on a diagram, easier to test.</span></li></ul>
+</section>
+<section class="cs-sec" id="evaluation" aria-labelledby="h-evaluation"><h2 id="h-evaluation"><span class="num">07</span>Evaluation and success metrics</h2>
+<h3>North star <span class="lbl lbl-proposed">Proposed</span></h3><p class="lead">Time from a problem import to a verified one, split into agent work, waiting for approval and waiting for the customer.</p><h3>Verified today <span class="lbl lbl-measured">Measured</span></h3><ul><li>22 cases cover silent errors, mixed date formats, missing approval, wrong roles, changed files, lost connections, missing records and instructions hidden in data. The demo runs each on five newly generated files; the project&rsquo;s test script uses 20.</li><li>These test the tools, the rules and the checks. The live agent&rsquo;s reliability over repeated conversations has not been measured yet.</li></ul><details class="more"><summary>Proposed pilot metrics</summary><div><ul><li><span class="lbl lbl-proposed">Proposed</span> Unapproved changes: 0</li><li><span class="lbl lbl-proposed">Proposed</span> Imports wrongly reported as verified: 0</li><li><span class="lbl lbl-proposed">Proposed</span> Loaded values later found to be wrong</li><li><span class="lbl lbl-proposed">Proposed</span> Cases where a person had to take over unexpectedly</li><li><span class="lbl lbl-proposed">Proposed</span> Cost per verified import</li></ul></div></details>
+</section>
+<section class="cs-sec" id="value" aria-labelledby="h-value"><h2 id="h-value"><span class="num">08</span>Business value</h2>
+<p><span class="lbl lbl-assumption">Hypothesis</span> This is the value expected if a pilot confirms the north star. None of it is a measured outcome.</p><ul><li><b>Earlier go-live.</b> Less time spent finding the cause and proving the fix.</li><li><b>Fewer surprises.</b> Wrong values are caught before the customer&rsquo;s own customers notice.</li><li><b>Pricing tied to results.</b> A clear definition of &ldquo;verified&rdquo; could support paying per successful import.</li></ul>
+</section>
+<section class="cs-sec" id="future" aria-labelledby="h-future"><h2 id="h-future"><span class="num">09</span>Future opportunities</h2>
+<ul><li>Score the live agent over many conversations with simulated customers</li><li>Check a file before the first import, so the failure never happens</li><li>Connect real source and destination systems</li><li>Extend to the next steps of onboarding: integration setup, user access and first use</li></ul>
+</section>
+    </div>
+  </div>
+  <nav class="pager" aria-label="More projects">
+    <a href="../../work/meridian/"><small>← Previous</small><b>Meridian</b></a>
+    <a class="next" href="../../work/monetizeiq/"><small>Next →</small><b>MonetizeIQ</b></a>
+  </nav>
+</div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>Independently conceived and built: these are independent explorations, not commercial products. Demo data is synthetic unless a page marks a public source. Product names such as Salesforce, Snowflake, Slack, Gong and Stripe describe integrations only and imply no affiliation or endorsement.</span>
+    <span><a href="https://www.linkedin.com/in/hithakishore/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/hithakishore-all">GitHub</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.toc a')];
+  if (!('IntersectionObserver' in window) || !links.length) return;
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { links.forEach(a => a.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); }
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.cs-sec').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>
